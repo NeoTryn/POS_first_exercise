@@ -1,9 +1,11 @@
 package at.spengergasse.first_exercise_eidler.presentation.api;
 
+import at.spengergasse.first_exercise_eidler.dtos.StudentDto;
 import at.spengergasse.first_exercise_eidler.services.StudentService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -44,10 +46,24 @@ public class StudentRestControllerTest {
     @Test
     void get_students_with_populated_list_returns_correctly_ok() throws Exception {
 
+        var dto = StudentDto.builder().studentRef("GUNDI").build();
 
-        when(studentService.getStudentsByRef("none")).thenReturn(List.of());
+        when(studentService.getStudents()).thenReturn(List.of(dto));
         mockMvc.perform(get("/api/students"))
-                .andExpect(status().isNoContent())
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andDo(print());
+    }
+
+    @Test
+    void get_studentsref_with_populated_list_returns_correctly_ok() throws Exception {
+
+        var dto = StudentDto.builder().studentRef("GUNDI").build();
+
+        when(studentService.getStudentsByRef("GUNDI")).thenReturn(List.of(dto));
+        mockMvc.perform(get("/api/students/GUNDI"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andDo(print());
     }
 }

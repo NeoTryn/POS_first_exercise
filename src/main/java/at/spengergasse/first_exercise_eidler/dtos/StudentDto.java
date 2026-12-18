@@ -11,6 +11,8 @@ import org.hibernate.validator.constraints.Length;
 import java.time.LocalDate;
 import java.util.List;
 
+@Builder
+
 public record StudentDto(
         @NotNull @Length(max = 14, min = 14)
         String studentRef,
